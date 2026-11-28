@@ -1,7 +1,7 @@
 # Mathematical Statistics, Part I: Fundamentals of Probability and Distributions — computer labs
 
 Companion code for the Arabic edition of **Mathematical Statistics, Part I: Fundamentals of Probability and Distributions**
-(«الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات») by Prof. Abdulhadi N. Ahmed and Eng. Soliman Ghonimy.
+(«أساسيات الاحتمالات والتوزيعات للهندسة وعلوم البيانات: النظرية والتطبيق») by Prof. Abdulhadi N. Ahmed and Eng. Soliman Ghonimy.
 
 Every chapter of the book has short computer labs, each written twice, in **Python** and in **R**,
 with the output printed beside the code. This repository holds that exact code and its real outputs.
@@ -58,7 +58,7 @@ The **text of the book** is not part of this repository and remains all rights r
 
 ## بالعربية
 
-هذا المستودع يرافق كتاب «الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات» (أ.د. عبدالهادي نبيه البيومي، م. سليمان غنيمي).
+هذا المستودع يرافق كتاب «أساسيات الاحتمالات والتوزيعات للهندسة وعلوم البيانات: النظرية والتطبيق» (أ.د. عبدالهادي نبيه البيومي، م. سليمان غنيمي).
 في كل فصل مختبرات حاسوبية قصيرة، يُكتب كل منها بلغتي Python وR، وتُطبع مخرجاته بجانبه.
 وهنا الكود نفسه ومخرجاته الفعلية، ورمز QR بجانب كل مختبر في الكتاب يفتح صفحته.
 
