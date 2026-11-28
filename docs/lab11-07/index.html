@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متغيرات طبيعية بالقبول والرفض من غلاف لابلاس</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>متغيرات طبيعية بالقبول والرفض من غلاف لابلاس</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-07</bdi>، الفصل 11 «المحاكاة»، القسم 11.4 «توليد المتغيرات المتصلة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-07.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-07.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(23)
+N = 10**5
+s = rng.choice([-1, 1], N)
+y = -np.log(rng.random(N)) * s
+u = rng.random(N)
+x = y[u &lt;= np.exp(-(abs(y)-1)**2/2)]
+print(round(len(x) / N, 4))
+print(np.round([x.mean(),x.std()], 4))
+print(round((np.pi/2/np.e)**.5, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.7597
+[-0.0015  0.9991]
+0.7602</pre>
+<h2>R</h2>
+<pre>set.seed(23); N &lt;- 1e5
+s &lt;- sample(c(-1, 1), N, TRUE)
+y &lt;- -log(runif(N)) * s
+u &lt;- runif(N)
+x &lt;- y[u &lt;= exp(-(abs(y) - 1)^2/2)]
+round(length(x) / N, 4)
+round(c(mean(x), sd(x)), 4)
+round(1 / sqrt(2 * exp(1) / pi), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.7612
+[1] 0.0030 0.9992
+[1] 0.7602</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

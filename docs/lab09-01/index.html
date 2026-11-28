@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استقلال X وS²: الطبيعي مقابل المنتظم</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>استقلال <i dir="ltr"><span class="ov">X</span></i> و<i dir="ltr">S²</i>: الطبيعي مقابل المنتظم</h1>
+<div class="where">المختبر <bdi dir="ltr">lab09-01</bdi>، الفصل 9 «توزيعات المعاينة»، القسم 9.3 «المعاينة من مجتمع طبيعي»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+N = 10**5
+x = rng.normal(3, 2, (N, 6))
+u = rng.uniform(0, 6, (N, 6))
+d = lambda m: (m.mean(1) - 3)**2
+v = lambda m: m.var(1, ddof=1)
+c = lambda m: np.corrcoef(d(m), v(m))
+print(round(c(x)[0, 1], 2))
+print(round(c(u)[0, 1], 2))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.0
+-0.33</pre>
+<h2>R</h2>
+<pre>set.seed(1); N &lt;- 1e5
+x &lt;- matrix(rnorm(6*N, 3, 2), N)
+u &lt;- matrix(runif(6*N, 0, 6), N)
+d &lt;- function(m) (rowMeans(m) - 3)^2
+v &lt;- function(m) apply(m, 1, var)
+round(cor(d(x), v(x)), 2)
+round(cor(d(u), v(u)), 2)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] -0.01
+[1] -0.33</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

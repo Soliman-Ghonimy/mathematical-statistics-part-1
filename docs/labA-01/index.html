@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاملات ذي الحدين، ودالتا جاما وبيتا، وصيغة ستيرلنغ</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>معاملات ذي الحدين، ودالتا جاما وبيتا، وصيغة ستيرلنغ</h1>
+<div class="where">المختبر <bdi dir="ltr">labA-01</bdi>، الملحق A «رياضيات تمهيدية»، القسم A.9 «صيغة ستيرلنغ»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/appA_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/appA_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/labA-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/labA-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import math as m
+def C(t, k):
+    p = m.prod(t-i for i in range(k))
+    return p / m.factorial(k)
+print(C(10, 3), C(-2, 3), C(0.5, 3))
+g = m.gamma
+print(round(g(4.5), 5))
+print(round(g(4) * g(5) / g(9), 9))
+st = lambda n:(m.tau*n)**.5*(n/m.e)**n
+print(round(m.factorial(9)/st(9), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">120.0 -4.0 0.0625
+11.63173
+0.003571429
+1.0093</pre>
+<h2>R</h2>
+<pre>choose(10, 3); choose(-2, 3)
+choose(0.5, 3)
+gamma(4.5); beta(4, 5)
+st &lt;- function(n)
+  sqrt(2 * pi * n) * (n / exp(1))^n
+round(factorial(9) / st(9), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 120
+[1] -4
+[1] 0.0625
+[1] 11.63173
+[1] 0.003571429
+[1] 1.0093</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

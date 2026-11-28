@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استقرار التكرار النسبي</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>استقرار التكرار النسبي</h1>
+<div class="where">المختبر <bdi dir="ltr">lab01-01</bdi>، الفصل 1 «الاحتمال: المفاهيم والمسلّمات»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch01_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch01_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab01-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab01-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(2026)
+x = rng.integers(0, 2, 2000)  # head=1
+f = np.cumsum(x) / np.arange(1, 2001)
+# counts from 0: f[99] is n = 100
+print(np.round(f[[99, 1999]], 3))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.47 0.51]</pre>
+<h2>R</h2>
+<pre>set.seed(2026)  # repeatable draws
+x &lt;- rbinom(2000, 1, 0.5) # head = 1
+f &lt;- cumsum(x) / seq_along(x)
+round(f[c(100, 2000)], 3)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.47 0.50</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

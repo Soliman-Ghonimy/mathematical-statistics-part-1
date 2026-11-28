@@ -1,0 +1,18 @@
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d9dee7;--tint:#f4f6fa;--acc:#1f5f8b}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif;
+color:var(--ink);background:#fff;line-height:1.75;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.book{color:var(--muted);font-size:14px}h1{font-size:24px;line-height:1.4;margin:8px 0 4px}
+.where{color:var(--muted);font-size:15px;margin-bottom:18px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.btns a{display:inline-block;padding:7px 14px;border:1px solid var(--acc);border-radius:6px;color:var(--acc);
+text-decoration:none;font-size:15px}.btns a.main{background:var(--acc);color:#fff}
+h2{font-size:18px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+pre{direction:ltr;text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:6px;
+padding:10px 12px;overflow-x:auto;font:14px/1.5 Consolas,"DejaVu Sans Mono",monospace;font-variant-ligatures:none;margin:0 0 8px}
+pre.out{background:#fff;color:var(--muted)}.lbl{font-size:13px;color:var(--muted);margin:6px 0 2px;direction:ltr;text-align:left}
+.ov{text-decoration:overline}i[dir=ltr]{font-family:"Times New Roman",serif}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+td.id{direction:ltr;text-align:left;white-space:nowrap;font:14px Consolas,monospace;color:var(--muted);width:6em}
+td h2{margin:18px 0 0;border:0}
+a{color:var(--acc)}footer{margin-top:36px;font-size:13px;color:var(--muted)}

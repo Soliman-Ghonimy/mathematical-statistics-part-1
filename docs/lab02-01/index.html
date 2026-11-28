@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العدّ ومسألة أعياد الميلاد</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>العدّ ومسألة أعياد الميلاد</h1>
+<div class="where">المختبر <bdi dir="ltr">lab02-01</bdi>، الفصل 2 «العدّ والاحتمال الشرطي والاستقلال»، القسم 2.1 «العدّ»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch02_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch02_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab02-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab02-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from math import comb, factorial, prod
+print(comb(52, 5))  # poker hands
+print(factorial(10) //  # STATISTICS
+    (factorial(3)**2 * factorial(2)))
+def shared(n):  # P(shared birthday)
+    return 1 - prod((365 - k) / 365
+                    for k in range(n))
+print(round(shared(23), 4))
+print(min(n for n in range(2, 100)
+          if shared(n) &gt;= 0.9))</pre>
+<div class="lbl">Output</div>
+<pre class="out">2598960
+50400
+0.5073
+41</pre>
+<h2>R</h2>
+<pre>choose(52, 5)       # poker hands
+factorial(10) /     # STATISTICS
+  (factorial(3)^2 * factorial(2))
+round(1 - prod((365 - 0:22) / 365), 4)
+qbirthday(0.9)      # n for 0.9</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 2598960
+[1] 50400
+[1] 0.5073
+[1] 41</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

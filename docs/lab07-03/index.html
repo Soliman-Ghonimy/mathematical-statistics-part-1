@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكاة الطبيعي الثنائي من متغيرين مستقلين</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>محاكاة الطبيعي الثنائي من متغيرين مستقلين</h1>
+<div class="where">المختبر <bdi dir="ltr">lab07-03</bdi>، الفصل 7 «التوزيعات المشتركة والشرطية»، القسم 7.9 «التوزيع الطبيعي الثنائي»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+z = rng.standard_normal((2, 10**6))
+x = 25 + 3 * z[0]
+y = 35 + 4 * (0.8*z[0] + 0.6*z[1])
+r = np.corrcoef(x, y)[0, 1]
+p = np.mean((x &gt; 28) &amp; (y &gt; 40))
+print(round(r, 3))
+print(round(p, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.8
+0.0743</pre>
+<h2>R</h2>
+<pre>set.seed(1); n &lt;- 1e6
+z1 &lt;- rnorm(n); z2 &lt;- rnorm(n)
+x &lt;- 25 + 3 * z1
+y &lt;- 35 + 4 * (0.8 * z1 + 0.6 * z2)
+round(cor(x, y), 3)
+round(mean(x &gt; 28 &amp; y &gt; 40), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.8
+[1] 0.0749</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

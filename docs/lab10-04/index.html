@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة دلتا: تقدير معدل الفشل</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>طريقة دلتا: تقدير معدل الفشل</h1>
+<div class="where">المختبر <bdi dir="ltr">lab10-04</bdi>، الفصل 10 «المتباينات ونظريات النهاية»، القسم 10.9 «\adv نظرية سلاتسكي وطريقة دلتا»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-04.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-04.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+x = rng.exponential(2, (10**5, 50))
+r = 1 / x.mean(1)
+print(round(r.mean(), 3),
+      round(r.std(ddof=1), 3))
+print(round(0.5 / np.sqrt(50), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.51 0.074
+0.0707</pre>
+<h2>R</h2>
+<pre>set.seed(1)
+x &lt;- matrix(rexp(50 * 1e5, 0.5),
+            ncol = 50)
+r &lt;- 1 / rowMeans(x)
+round(c(mean(r), sd(r)), 3)
+round(0.5 / sqrt(50), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.510 0.074
+[1] 0.0707</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

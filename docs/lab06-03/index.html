@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمالات التوزيع الطبيعي ومُجزّئاته</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>احتمالات التوزيع الطبيعي ومُجزّئاته</h1>
+<div class="where">المختبر <bdi dir="ltr">lab06-03</bdi>، الفصل 6 «التوزيعات الاحتمالية المتصلة»، القسم 6.7 «التوزيع الطبيعي»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import norm
+Z = norm()
+print(round(Z.cdf(1.5)-Z.cdf(-2), 4))
+print(round(norm.cdf(28, 32, 3), 4))
+print(round(32 + Z.ppf(0.05) * 3, 2))
+print(round(2 * Z.cdf(-2.5), 4))
+p = 2 * Z.cdf([1, 2, 3, 4]) - 1
+print(p.round(5))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.9104
+0.0912
+27.07
+0.0124
+[0.68269 0.9545  0.9973  0.99994]</pre>
+<h2>R</h2>
+<pre>round(pnorm(1.5) - pnorm(-2), 4)
+round(pnorm(28, 32, sd = 3), 4)
+round(32 + qnorm(0.05) * 3, 2)
+round(2 * pnorm(-2.5), 4)
+round(2 * pnorm(1:4) - 1, 5)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.9104
+[1] 0.0912
+[1] 27.07
+[1] 0.0124
+[1] 0.68269 0.95450 0.99730 0.99994</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحويل العكسي لتوزيع معطى بجدول</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>التحويل العكسي لتوزيع معطى بجدول</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-03</bdi>، الفصل 11 «المحاكاة»، القسم 11.3 «توليد المتغيرات المتقطعة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+p = np.array([0.1, 0.3, 0.4, 0.2])
+F = np.cumsum(p)
+rng = np.random.default_rng(12)
+u = rng.random(10**5)
+X = np.searchsorted(F, u)
+print(np.bincount(X) / 10**5)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.10056 0.30066 0.4002  0.19858]</pre>
+<h2>R</h2>
+<pre>p &lt;- c(0.1, 0.3, 0.4, 0.2)
+Fx &lt;- cumsum(p)
+set.seed(12)
+u &lt;- runif(1e5)
+X &lt;- findInterval(u, Fx)
+tabulate(X + 1) / 1e5</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.10025 0.29783 0.40147 0.20045</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

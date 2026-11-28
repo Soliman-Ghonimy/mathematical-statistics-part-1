@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موثوقية وايبل وزمن الإصلاح اللوغاريتمي</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>موثوقية وايبل وزمن الإصلاح اللوغاريتمي</h1>
+<div class="where">المختبر <bdi dir="ltr">lab06-04</bdi>، الفصل 6 «التوزيعات الاحتمالية المتصلة»، القسم 6.8 «توزيعات متصلة أخرى»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-04.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-04.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import weibull_min
+from scipy.stats import lognorm
+W = weibull_min(1.5, scale=1e4)
+print(round(W.sf(5000), 4))
+T = lognorm(0.6, scale=3)
+print(round(T.sf(8), 4))
+print(round(W.ppf(0.10), 1))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.7022
+0.0511
+2230.8</pre>
+<h2>R</h2>
+<pre>S &lt;- pweibull(5000, 1.5, 1e4,
+              lower.tail = FALSE)
+round(S, 4)
+p &lt;- plnorm(8, log(3), 0.6,
+            lower.tail = FALSE)
+round(p, 4)
+round(qweibull(0.10, 1.5, 1e4), 1)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.7022
+[1] 0.0511
+[1] 2230.8</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

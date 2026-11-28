@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتوسط بالتكامل وبصيغة الذيل، والوسيط بحلّ معادلة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>المتوسط بالتكامل وبصيغة الذيل، والوسيط بحلّ معادلة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab04-01</bdi>، الفصل 4 «التوقع والعزوم والدوال المولِّدة»، القسم 4.3 «مقاييس الموقع والتشتت»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch04_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch04_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab04-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab04-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.integrate import quad
+from scipy.optimize import brentq
+from scipy.stats import expon, gamma
+E = expon(scale=1/2)  # rate 2
+inf = float(&quot;inf&quot;)
+f = lambda x: x * E.pdf(x)
+print(round(quad(f, 0, inf)[0], 4))
+print(round(quad(E.sf, 0, inf)[0], 4))
+g = lambda m: gamma.cdf(m, 2) - 0.5
+print(round(brentq(g, 0, 5), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.5
+0.5
+1.6783</pre>
+<h2>R</h2>
+<pre>f &lt;- function(x) x * dexp(x, 2)
+round(integrate(f, 0, Inf)$value, 4)
+S &lt;- function(x) 1 - pexp(x, 2)
+round(integrate(S, 0, Inf)$value, 4)
+g &lt;- function(m) pgamma(m, 2) - 0.5
+round(uniroot(g, c(0, 5))$root, 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.5
+[1] 0.5
+[1] 1.6783</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذو الحدين السالب مجموعاً لمتغيرات هندسية</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>ذو الحدين السالب مجموعاً لمتغيرات هندسية</h1>
+<div class="where">المختبر <bdi dir="ltr">lab05-05</bdi>، الفصل 5 «التوزيعات الاحتمالية المتقطعة»، القسم 5.6 «توزيع ذي الحدين السالب»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-05.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-05.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(2026)
+G = rng.geometric(0.3, (10**5, 3))
+s = (G - 1).sum(axis=1)  # failures
+rnd = np.round
+print(rnd([s.mean(), 3*.7/.3], 3))
+v = 3 * .7 / .3**2       # exact
+print(rnd([s.var(ddof=1), v], 2))
+print(rnd([np.mean(s == 4),
+          15 * .3**3 * .7**4], 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[6.972 7.   ]
+[23.43 23.33]
+[0.0966 0.0972]</pre>
+<h2>R</h2>
+<pre>set.seed(2026)
+g &lt;- function() sum(rgeom(3, 0.3))
+s &lt;- replicate(1e5, g())  # NB(3, .3)
+round(c(mean(s), 3*.7/.3), 3)
+round(c(var(s), 3*.7/.3^2), 2)
+round(c(mean(s == 4),
+        dnbinom(4, 3, 0.3)), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 7.001 7.000
+[1] 23.49 23.33
+[1] 0.0975 0.0972</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

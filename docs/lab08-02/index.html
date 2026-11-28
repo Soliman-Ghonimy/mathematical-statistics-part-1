@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الالتفاف عددياً: كثافة مجموع منتظمين ودالة كتلة مجموع بواسون</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>الالتفاف عددياً: كثافة مجموع منتظمين ودالة كتلة مجموع بواسون</h1>
+<div class="where">المختبر <bdi dir="ltr">lab08-02</bdi>، الفصل 8 «دوال المتغيرات العشوائية»، القسم 8.4 «مجاميع المتغيرات المستقلة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch08_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch08_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab08-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab08-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.integrate import quad
+import scipy.stats as st
+d, P = st.uniform.pdf, st.poisson.pmf
+s = 1.5
+g = lambda y: d(s - y) * d(y)
+f = quad(g, max(0, s-1), min(1, s))[0]
+print(round(f, 4))
+k = range(5)
+p = sum(P(j,2)*P(4-j,3) for j in k)
+print(round(p, 4), round(P(4, 5), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.5
+0.1755 0.1755</pre>
+<h2>R</h2>
+<pre>s &lt;- 1.5
+g &lt;- function(y)
+  dunif(s - y) * dunif(y)
+f &lt;- integrate(g, max(0, s - 1),
+               min(1, s))$value
+round(f, 4)
+p &lt;- sum(dpois(0:4,2) * dpois(4:0,3))
+round(c(p, dpois(4, 5)), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.5
+[1] 0.1755 0.1755</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

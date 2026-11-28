@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حد تشيرنوف وحد تشيبيشيف والقيمة المضبوطة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>حد تشيرنوف وحد تشيبيشيف والقيمة المضبوطة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab10-01</bdi>، الفصل 10 «المتباينات ونظريات النهاية»، القسم 10.2 «متباينات أخرى»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import binom
+ch = 2**100 / 3**75
+ex = binom.sf(74, 100, 0.5)
+cb = 25 / 625
+print(f&quot;{ch:.3g} {ex:.3g} {cb:.3g}&quot;)
+print(round(ch / ex, 1))
+print(round(cb / ex, -3))</pre>
+<div class="lbl">Output</div>
+<pre class="out">2.08e-06 2.82e-07 0.04
+7.4
+142000.0</pre>
+<h2>R</h2>
+<pre>ch &lt;- 2^100 / 3^75
+ex &lt;- pbinom(74, 100, 0.5,
+             lower.tail = FALSE)
+cb &lt;- 25 / 625
+signif(c(ch, ex, cb), 3)
+round(ch / ex, 1)
+round(cb / ex, -3)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 2.08e-06 2.82e-07 4.00e-02
+[1] 7.4
+[1] 142000</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

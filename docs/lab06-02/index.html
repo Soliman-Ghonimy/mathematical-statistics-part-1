@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دالتا جاما وبيتا الناقصتان</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>دالتا جاما وبيتا الناقصتان</h1>
+<div class="where">المختبر <bdi dir="ltr">lab06-02</bdi>، الفصل 6 «التوزيعات الاحتمالية المتصلة»، القسم 6.5 «توزيع بيتا»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import gamma, beta
+from scipy.stats import binom
+X = gamma(4, scale=1/0.5)
+print(round(X.sf(12), 4))
+print(round(X.ppf(0.99), 4))
+print(round(beta.sf(0.2, 2, 18), 4))
+print(round(binom.cdf(1, 19, 0.2), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.1512
+20.0902
+0.0829
+0.0829</pre>
+<h2>R</h2>
+<pre>p &lt;- pgamma(12, 4, rate = 0.5,
+            lower.tail = FALSE)
+round(p, 4)
+round(qgamma(0.99, 4, rate = 0.5), 4)
+round(1 - pbeta(0.2, 2, 18), 4)
+round(pbinom(1, 19, 0.2), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.1512
+[1] 20.0902
+[1] 0.0829
+[1] 0.0829</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

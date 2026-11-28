@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغطية فترة t للبيانات الطبيعية والأسية</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>تغطية فترة <i dir="ltr">t</i> للبيانات الطبيعية والأسية</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-12</bdi>، الفصل 11 «المحاكاة»، القسم 11.6 «دراسات المحاكاة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-12.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-12.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.stats import t
+g = np.random.default_rng(41)
+B, n = 10**5, 10
+c = t.ppf(0.975, n - 1) / n**0.5
+for X,m in [(g.normal(10,2,(B,n)),10),
+    (g.exponential(1,(B,n)),1)]:
+    h = c * X.std(1, ddof=1)
+    d = abs(X.mean(1) - m)
+    print(round((d &lt;= h).mean(), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.9498
+0.8998</pre>
+<h2>R</h2>
+<pre>set.seed(41); B &lt;- 1e5; n &lt;- 10
+c0 &lt;- qt(0.975, n - 1) / sqrt(n)
+cover &lt;- function(X, mu) {
+  h &lt;- c0 * apply(X, 1, sd)
+  d &lt;- abs(rowMeans(X) - mu)
+  round(mean(d &lt;= h), 4) }
+cover(matrix(rnorm(B*n,10,2), B), 10)
+cover(matrix(rexp(B * n), B), 1)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.9508
+[1] 0.8993</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

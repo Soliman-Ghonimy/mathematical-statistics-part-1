@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موثوقية شبكة جسرية بالمحاكاة وبالصيغة المضبوطة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>موثوقية شبكة جسرية بالمحاكاة وبالصيغة المضبوطة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-10</bdi>، الفصل 11 «المحاكاة»، القسم 11.5 «التقدير بطريقة مونت كارلو»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-10.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-10.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(32)
+C = rng.random((10**5, 5)) &lt; 0.9
+c1, c2, c3, c4, c5 = C.T
+w = (c1&amp;c4) | (c2&amp;c5) | (c1&amp;c3&amp;c5) \
+    | (c2&amp;c3&amp;c4)
+print(round(w.mean(), 5))
+p = 0.9
+r = 2*p**2 + 2*p**3 - 5*p**4 + 2*p**5
+print(round(r, 5))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.97808
+0.97848</pre>
+<h2>R</h2>
+<pre>set.seed(32); N &lt;- 1e5
+U &lt;- matrix(runif(5 * N), ncol = 5)
+C &lt;- U &lt; 0.9
+w &lt;- (C[,1] &amp; C[,4]) |
+  (C[,2] &amp; C[,5]) |
+  (C[,1] &amp; C[,3] &amp; C[,5]) |
+  (C[,2] &amp; C[,3] &amp; C[,4])
+round(mean(w), 5); p &lt;- 0.9
+round(2*p^2+2*p^3-5*p^4+2*p^5, 5)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.97894
+[1] 0.97848</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

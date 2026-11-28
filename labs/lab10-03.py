@@ -1,0 +1,10 @@
+import numpy as np, scipy.stats as st
+N, k = st.norm, np.arange(21)
+g = st.gamma.sf(4000, 36, scale=100)
+print(np.round([g, N.sf(2/3)], 4))
+b = st.binom.cdf(k, 20, 0.3)
+z = N.cdf((k - 6) / 4.2**0.5)
+c = N.cdf((k - 5.5) / 4.2**0.5)
+print(np.round([b[4], z[4], c[4]], 4))
+d = np.abs(np.c_[b - z, b - c]).max(0)
+print(d.round(3))

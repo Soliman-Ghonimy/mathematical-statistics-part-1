@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمر الشبكة الجسرية حين تكون أعمار المكوّنات أسية</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>عمر الشبكة الجسرية حين تكون أعمار المكوّنات أسية</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-11</bdi>، الفصل 11 «المحاكاة»، القسم 11.5 «التقدير بطريقة مونت كارلو»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-11.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-11.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+g = np.random.default_rng(33)
+L = g.exponential(1000, (10**5, 5))
+P = [[0,3], [1,4], [0,2,4], [1,2,3]]
+T = [L[:, p].min(1) for p in P]
+S = np.max(T, 0)
+se = S.std(ddof=1) / len(S)**.5
+print(np.round([S.mean(), se], 1))
+print(round((S &gt; 1000).mean(), 4))
+print(round(1000*(1+2/3-5/4+2/5), 1))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[815.9   1.8]
+0.291
+816.7</pre>
+<h2>R</h2>
+<pre>set.seed(33); N &lt;- 1e5
+L &lt;- matrix(rexp(5 * N, 1e-3), N)
+S &lt;- pmax(pmin(L[,1], L[,4]),
+  pmin(L[,2], L[,5]),
+  pmin(L[,1], L[,3], L[,5]),
+  pmin(L[,2], L[,3], L[,4]))
+se &lt;- sd(S) / sqrt(N)
+round(c(mean(S), se), 1)
+round(mean(S &gt; 1000), 4)
+round(1000*(1+2/3-5/4+2/5), 1)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 815.8   1.8
+[1] 0.2921
+[1] 816.7</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

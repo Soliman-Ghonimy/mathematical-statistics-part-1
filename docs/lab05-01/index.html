@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمال استبدال الدفعة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>احتمال استبدال الدفعة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab05-01</bdi>، الفصل 5 «التوزيعات الاحتمالية المتقطعة»، القسم 5.2 «توزيع ذي الحدين»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy import stats
+n, p = 10, 0.01
+# sf(x) = P(X &gt; x)
+exact = stats.binom.sf(1, n, p)
+print(round(exact, 5))  # P(X &gt;= 2)
+rng = np.random.default_rng(2026)
+x = rng.binomial(n, p, size=10**6)
+print(round(np.mean(x &gt;= 2), 5))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.00427
+0.00437</pre>
+<h2>R</h2>
+<pre>n &lt;- 10; p &lt;- 0.01
+exact &lt;- 1 - pbinom(1, n, p)
+round(exact, 5)        # P(X &gt;= 2)
+set.seed(2026)  # repeatable draws
+x &lt;- rbinom(1e6, n, p) # 10^6 batches
+round(mean(x &gt;= 2), 5) # simulated</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.00427
+[1] 0.00424</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

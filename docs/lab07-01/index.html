@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكامل ثنائي على منطقة، والتحقق بالمحاكاة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>تكامل ثنائي على منطقة، والتحقق بالمحاكاة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab07-01</bdi>، الفصل 7 «التوزيعات المشتركة والشرطية»، القسم 7.3 «التوزيعات المشتركة المتصلة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.integrate import dblquad
+f = lambda y, x: (6 - x - y) / 8
+lo = lambda x: max(2, 3 - x)
+hi = lambda x: min(4, 4 - x)
+v, err = dblquad(f, 0, 2, lo, hi)
+print(round(v, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.4583</pre>
+<h2>R</h2>
+<pre>f &lt;- function(x, y) (6 - x - y) / 8
+inner &lt;- function(s) integrate(
+  function(y) f(s, y),
+  max(2, 3 - s), min(4, 4 - s))$value
+g &lt;- function(x) sapply(x, inner)
+round(integrate(g, 0, 2)$value, 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.4583</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

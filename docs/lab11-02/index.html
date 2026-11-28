@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولِّد تطابقي خطي صغير: دورة كاملة ودورة قصيرة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>مولِّد تطابقي خطي صغير: دورة كاملة ودورة قصيرة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-02</bdi>، الفصل 11 «المحاكاة»، القسم 11.2 «الأعداد شبه العشوائية»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>def lcg(a, c, m, x, n):
+    out = [x]
+    for i in range(n):
+        x = (a * x + c) % m
+        out.append(x)
+    return out
+s = lcg(5, 3, 16, 7, 17)
+print(*s[:9]); print(*s[9:])
+print(*lcg(4, 1, 16, 7, 5))</pre>
+<div class="lbl">Output</div>
+<pre class="out">7 6 1 8 11 10 5 12 15
+14 9 0 3 2 13 4 7 6
+7 13 5 5 5 5</pre>
+<h2>R</h2>
+<pre>lcg &lt;- function(a, c, m, x, n) {
+  out &lt;- x
+  for (i in 1:n) {
+    x &lt;- (a * x + c) %% m
+    out &lt;- c(out, x) }
+  out }
+s &lt;- lcg(5, 3, 16, 7, 17)
+s[1:9]; s[10:18]
+lcg(4, 1, 16, 7, 5)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1]  7  6  1  8 11 10  5 12 15
+[1] 14  9  0  3  2 13  4  7  6
+[1]  7 13  5  5  5  5</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النقاط المئوية لتوزيعات χ² وt وF</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>النقاط المئوية لتوزيعات <i dir="ltr">χ²</i> و<i dir="ltr">t</i> و<i dir="ltr">F</i></h1>
+<div class="where">المختبر <bdi dir="ltr">lab09-02</bdi>، الفصل 9 «توزيعات المعاينة»، القسم 9.5 «توزيع \texorpdfstring {<i dir="ltr">F</i>}{F}»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import chi2, t, f
+print(round(chi2.ppf(0.90, 25), 3))
+print(round(chi2.sf(13.5, 9), 4))
+print(t.ppf(0.975, [9, 15]).round(3))
+print(round(f.ppf(0.05, 10, 7), 3),
+      round(1/f.ppf(0.95, 7, 10), 3))
+print(round(2 * t.cdf(-1.518, 9), 3))</pre>
+<div class="lbl">Output</div>
+<pre class="out">34.382
+0.1413
+[2.262 2.131]
+0.319 0.319
+0.163</pre>
+<h2>R</h2>
+<pre>round(qchisq(0.90, 25), 3)
+round(pchisq(13.5,9,lower=FALSE), 4)
+round(qt(0.975, c(9, 15)), 3)
+round(c(qf(0.05, 10, 7),
+        1 / qf(0.95, 7, 10)), 3)
+round(2 * pt(-1.518, 9), 3)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 34.382
+[1] 0.1413
+[1] 2.262 2.131
+[1] 0.319 0.319
+[1] 0.163</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

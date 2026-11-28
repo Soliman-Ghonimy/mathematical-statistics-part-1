@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول احتمالات الفحص</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>جدول احتمالات الفحص</h1>
+<div class="where">المختبر <bdi dir="ltr">lab05-02</bdi>، الفصل 5 «التوزيعات الاحتمالية المتقطعة»، القسم 5.2 «توزيع ذي الحدين»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy import stats
+n, p = 40, 0.05
+f = stats.binom.pmf(range(5), n, p)
+# Python counts from 0: f[2] is x=2
+print(np.round(f, 4))
+print(round(1 - f[:4].sum(), 4)) # (a)
+print(round(f[2]**3, 4))         # (c)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.1285 0.2706 0.2777 0.1851 0.0901]
+0.1381
+0.0214</pre>
+<h2>R</h2>
+<pre>n &lt;- 40; p &lt;- 0.05
+f &lt;- dbinom(0:4, n, p)    # x = 0..4
+# R counts from 1: f[3] is x = 2
+round(f, 4)
+round(1 - sum(f[1:4]), 4) # (a)
+round(f[3]^3, 4)          # (c)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.1285 0.2706 0.2777 0.1851 0.0901
+[1] 0.1381
+[1] 0.0214</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

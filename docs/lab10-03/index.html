@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقريب الطبيعي: المضبوط والتقريبي والمصحَّح</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>التقريب الطبيعي: المضبوط والتقريبي والمصحَّح</h1>
+<div class="where">المختبر <bdi dir="ltr">lab10-03</bdi>، الفصل 10 «المتباينات ونظريات النهاية»، القسم 10.6 «ما دقة التقريب الطبيعي؟»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np, scipy.stats as st
+N, k = st.norm, np.arange(21)
+g = st.gamma.sf(4000, 36, scale=100)
+print(np.round([g, N.sf(2/3)], 4))
+b = st.binom.cdf(k, 20, 0.3)
+z = N.cdf((k - 6) / 4.2**0.5)
+c = N.cdf((k - 5.5) / 4.2**0.5)
+print(np.round([b[4], z[4], c[4]], 4))
+d = np.abs(np.c_[b - z, b - c]).max(0)
+print(d.round(3))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.2424 0.2525]
+[0.2375 0.1646 0.2321]
+[0.108 0.013]</pre>
+<h2>R</h2>
+<pre>round(c(pgamma(4000, 36, 1/100,
+          lower.tail = FALSE),
+        1 - pnorm(400 / 600)), 4)
+s &lt;- sqrt(4.2); k &lt;- 0:20
+b &lt;- pbinom(k, 20, 0.3)
+n0 &lt;- pnorm((k - 6) / s)
+n1 &lt;- pnorm((k + 0.5 - 6) / s)
+round(c(b[5], n0[5], n1[5]), 4)
+round(c(max(abs(b - n0)),
+        max(abs(b - n1))), 3)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.2424 0.2525
+[1] 0.2375 0.1646 0.2321
+[1] 0.108 0.013</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

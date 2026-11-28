@@ -1,0 +1,48 @@
+# id	tolerances (one per number printed, in order)	note
+lab05-01	1e-9 3e-4	second number is a simulation: R and numpy use different generators, so only closeness is required (3e-4 = about 3 standard errors of the difference of two simulated proportions)
+lab05-02	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	exact binomial table
+lab05-03	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	normal approximation and exact values
+lab05-04	1e-9 1e-9 1e-9 1e-9	Poisson hire example
+lab05-05	0.1 1e-9 0.5 1e-9 0.003 1e-9	simulated values (1st, 3rd, 5th) differ between generators; tolerances about 3 standard errors; exact values must agree
+lab01-01	0.25 0.05	simulation in both entries (R and numpy generators differ): about 3 standard errors of a difference of two simulated proportions at n = 100 and n = 2000
+lab01-02	1e-9 1e-9 0.006	exact enumeration, then a simulation (3 standard errors of the difference)
+lab02-01	0 0 1e-9 0	counting and the birthday problem: exact in both languages
+lab02-02	1e-9 0.004	Bayes: exact, then a simulation (about 3 standard errors of the difference)
+lab03-01	1e-9 1e-9 1e-9 1e-9	distribution function of a discrete variable
+lab03-02	1e-9 1e-9 1e-9	numerical integration of densities (rounded to 4 places)
+lab04-01	1e-9 1e-9 1e-4	mean by integration and by the tail formula; median by root finding
+lab04-02	1e-9 1e-9 1e-9 1e-9	moments and shape coefficients of a fair die
+lab04-03	1e-9 1e-9	PGF of a sum = convolution of the pmfs
+lab06-01	1e-9 1e-9 1e-9	exponential session example
+lab06-02	1e-9 1e-9 1e-9 1e-9	gamma demand and beta aggregate
+lab06-03	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	normal examples and k-sigma table
+lab06-04	1e-9 1e-9 1e-9	Weibull bearing and lognormal repair
+lab07-01	1e-9	double integral over the band 3<x+y<4
+lab07-02	0.4	simulation of the miner (E = 15); different generators, so about 4 standard errors
+lab07-03	0.003 0.0015	simulation of the bivariate normal; different generators
+lab08-01	0.02 0.03 1e-9	inverse transform; different generators, so simulated means differ slightly
+lab08-02	1e-6 1e-9 1e-9	convolution of two uniforms and of two Poissons
+lab08-03	1e-9 1e-9 8	3-out-of-5 system: exact and simulated
+lab09-01	0.02 0.02	correlation of (mean-3)^2 and S^2: normal vs uniform; different generators
+lab09-02	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	percentage points of chi2, t, F
+lab09-03	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	Fisher vs plain normal approximation
+lab10-01	1e-9 1e-9 1e-9 1e-9 1e-9	Chernoff, exact, Chebyshev for Bin(100,1/2) >= 75
+lab10-02	0.003 0.003 0.003 1e-9 1e-9	CLT simulation, means of 30 exponentials; different generators
+lab10-03	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	spare bulbs and continuity correction
+lab10-04	0.003 0.003 1e-9	delta method for 1/mean; different generators
+lab11-01	0.012 0.0005 1e-9	three dice; simulation (different generators), then the exact 20/216
+lab11-02	1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9 1e-9	LCG sequences, exact integers
+lab11-03	0.007 0.007 0.007 0.007	discrete inverse transform; simulated relative frequencies
+lab11-04	0.06 0.025 0.06	geometric by formula, Poisson from exponential gaps; simulations
+lab11-05	0.02 0.15 0.02 1e-9	exponential and Weibull by inverse transform; last number exact
+lab11-06	0.007 0.004 0.002	acceptance-rejection for Beta(2,2); simulation
+lab11-07	0.007 0.006 0.006 1e-9	normal from Laplace by acceptance-rejection; last number exact 1/c
+lab11-08	0.015 0.01 0.004 0.0007	Box-Muller and the sum of twelve uniforms; simulations
+lab11-09	1e-9 0.2 0.02 1e-9 0.02 0.0005 1e-9 0.003 2e-5 1e-6	Monte Carlo integral for N = 100, 1e4, 1e6, then numerical quadrature
+lab11-10	0.0025 1e-9	bridge network reliability: simulation, then the exact polynomial
+lab11-11	15 0.3 0.007 1e-9	bridge-network lifetime: simulated mean and SE, P(life > 1000); last number exact
+lab11-12	0.004 0.005	coverage of the t interval, normal and exponential data, n = 10; simulation
+lab11-13	0.006 0.06 0.003 1e-9	variance of S^2 for normal and exponential samples; last number exact
+lab11-14	0.15 0.01 3 0.0012	antithetic gain, control-variate coefficient, variance ratio and estimate; simulation
+lab11-15	1e-4 1.2e-6 3e-8 1e-12	rare normal tail: plain MC, importance sampling estimate and SE; last number exact
+labA-01	1e-9 1e-9 1e-9 1e-5 1e-9 1e-9	binomial coefficients (also negative and fractional), gamma and beta values, Stirling ratio for 9!; all exact

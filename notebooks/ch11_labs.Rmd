@@ -1,0 +1,292 @@
+---
+title: "الفصل 11: المحاكاة"
+output: html_document
+---
+
+<div dir="rtl">
+
+مختبرات الفصل الحاسوبية من كتاب «الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات». الكود هنا هو نفسه المطبوع في الكتاب، ومخرجاته هي مخرجات تشغيله الفعلي. شغّل الخلايا بالترتيب.
+
+الكود في هذا الدفتر مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق.
+
+</div>
+
+<div dir="rtl">
+
+## ثلاثة أحجار نرد: التقدير وخطؤه المعياري
+
+المختبر `lab11-01`، في القسم 11.1 «فكرة مونت كارلو» من الكتاب.
+
+</div>
+
+```{r lab11-01}
+set.seed(2026)
+s <- replicate(1e4,
+  sum(sample(1:6, 3, replace = TRUE)))
+p <- mean(s >= 15)
+se <- sqrt(p * (1 - p) / 1e4)
+round(c(p, se), 4)
+round(20 / 216, 4)
+```
+
+<div dir="rtl">
+
+## مولِّد تطابقي خطي صغير: دورة كاملة ودورة قصيرة
+
+المختبر `lab11-02`، في القسم 11.2 «الأعداد شبه العشوائية» من الكتاب.
+
+</div>
+
+```{r lab11-02}
+lcg <- function(a, c, m, x, n) {
+  out <- x
+  for (i in 1:n) {
+    x <- (a * x + c) %% m
+    out <- c(out, x) }
+  out }
+s <- lcg(5, 3, 16, 7, 17)
+s[1:9]; s[10:18]
+lcg(4, 1, 16, 7, 5)
+```
+
+<div dir="rtl">
+
+## التحويل العكسي لتوزيع معطى بجدول
+
+المختبر `lab11-03`، في القسم 11.3 «توليد المتغيرات المتقطعة» من الكتاب.
+
+</div>
+
+```{r lab11-03}
+p <- c(0.1, 0.3, 0.4, 0.2)
+Fx <- cumsum(p)
+set.seed(12)
+u <- runif(1e5)
+X <- findInterval(u, Fx)
+tabulate(X + 1) / 1e5
+```
+
+<div dir="rtl">
+
+## متغيرات هندسية بالصيغة، ومتغيرات بواسون من فجوات أسية
+
+المختبر `lab11-04`، في القسم 11.3 «توليد المتغيرات المتقطعة» من الكتاب.
+
+</div>
+
+```{r lab11-04}
+set.seed(13); N <- 1e5
+g <- floor(log(runif(N)) / log(0.8))
+round(mean(g), 3)
+E <- matrix(rexp(20 * N, 3), N)
+S <- t(apply(E, 1, cumsum))
+k <- rowSums(S <= 1)
+round(c(mean(k), var(k)), 3)
+```
+
+<div dir="rtl">
+
+## التحويل العكسي للتوزيعين الأسي ووايبل
+
+المختبر `lab11-05`، في القسم 11.4 «توليد المتغيرات المتصلة» من الكتاب.
+
+</div>
+
+```{r lab11-05}
+set.seed(21)
+e <- -log(runif(1e5)) / 0.5
+round(c(mean(e), var(e)), 3)
+w <- 3 * (-log(runif(1e5)))^(1/2)
+round(mean(w), 3)
+round(3 * gamma(1.5), 3)
+```
+
+<div dir="rtl">
+
+## القبول والرفض للتوزيع $\mathrm{Beta}(2,2)$
+
+المختبر `lab11-06`، في القسم 11.4 «توليد المتغيرات المتصلة» من الكتاب.
+
+</div>
+
+```{r lab11-06}
+set.seed(22); N <- 1e5
+y <- runif(N); u <- runif(N)
+x <- y[u <= 4 * y * (1 - y)]
+round(length(x) / N, 4)
+round(c(mean(x), var(x)), 4)
+```
+
+<div dir="rtl">
+
+## متغيرات طبيعية بالقبول والرفض من غلاف لابلاس
+
+المختبر `lab11-07`، في القسم 11.4 «توليد المتغيرات المتصلة» من الكتاب.
+
+</div>
+
+```{r lab11-07}
+set.seed(23); N <- 1e5
+s <- sample(c(-1, 1), N, TRUE)
+y <- -log(runif(N)) * s
+u <- runif(N)
+x <- y[u <= exp(-(abs(y) - 1)^2/2)]
+round(length(x) / N, 4)
+round(c(mean(x), sd(x)), 4)
+round(1 / sqrt(2 * exp(1) / pi), 4)
+```
+
+<div dir="rtl">
+
+## طريقة بوكس–مولر، ومجموع اثني عشر متغيراً منتظماً
+
+المختبر `lab11-08`، في القسم 11.4 «توليد المتغيرات المتصلة» من الكتاب.
+
+</div>
+
+```{r lab11-08}
+set.seed(24); n <- 5e4
+r <- sqrt(-2 * log(runif(n)))
+a <- 2 * pi * runif(n)
+z <- c(r * cos(a), r * sin(a))
+round(c(mean(z), sd(z)), 3)
+round(mean(abs(z) > 1.96), 4)
+U <- matrix(runif(12e5), ncol = 12)
+s <- rowSums(U) - 6
+round(mean(abs(s) > 3), 5)
+```
+
+<div dir="rtl">
+
+## تقدير تكامل بطريقة مونت كارلو، ومقارنته بالتكامل العددي
+
+المختبر `lab11-09`، في القسم 11.5 «التقدير بطريقة مونت كارلو» من الكتاب.
+
+</div>
+
+```{r lab11-09}
+set.seed(31)
+for (N in c(1e2, 1e4, 1e6)) {
+  v <- exp(runif(N)^2)
+  se <- sd(v) / sqrt(N)
+  cat(N, round(mean(v), 5),
+      round(se, 5), "\n") }
+f <- function(x) exp(x^2)
+round(integrate(f, 0, 1)$value, 6)
+```
+
+<div dir="rtl">
+
+## موثوقية شبكة جسرية بالمحاكاة وبالصيغة المضبوطة
+
+المختبر `lab11-10`، في القسم 11.5 «التقدير بطريقة مونت كارلو» من الكتاب.
+
+</div>
+
+```{r lab11-10}
+set.seed(32); N <- 1e5
+U <- matrix(runif(5 * N), ncol = 5)
+C <- U < 0.9
+w <- (C[,1] & C[,4]) |
+  (C[,2] & C[,5]) |
+  (C[,1] & C[,3] & C[,5]) |
+  (C[,2] & C[,3] & C[,4])
+round(mean(w), 5); p <- 0.9
+round(2*p^2+2*p^3-5*p^4+2*p^5, 5)
+```
+
+<div dir="rtl">
+
+## عمر الشبكة الجسرية حين تكون أعمار المكوّنات أسية
+
+المختبر `lab11-11`، في القسم 11.5 «التقدير بطريقة مونت كارلو» من الكتاب.
+
+</div>
+
+```{r lab11-11}
+set.seed(33); N <- 1e5
+L <- matrix(rexp(5 * N, 1e-3), N)
+S <- pmax(pmin(L[,1], L[,4]),
+  pmin(L[,2], L[,5]),
+  pmin(L[,1], L[,3], L[,5]),
+  pmin(L[,2], L[,3], L[,4]))
+se <- sd(S) / sqrt(N)
+round(c(mean(S), se), 1)
+round(mean(S > 1000), 4)
+round(1000*(1+2/3-5/4+2/5), 1)
+```
+
+<div dir="rtl">
+
+## تغطية فترة $t$ للبيانات الطبيعية والأسية
+
+المختبر `lab11-12`، في القسم 11.6 «دراسات المحاكاة» من الكتاب.
+
+</div>
+
+```{r lab11-12}
+set.seed(41); B <- 1e5; n <- 10
+c0 <- qt(0.975, n - 1) / sqrt(n)
+cover <- function(X, mu) {
+  h <- c0 * apply(X, 1, sd)
+  d <- abs(rowMeans(X) - mu)
+  round(mean(d <= h), 4) }
+cover(matrix(rnorm(B*n,10,2), B), 10)
+cover(matrix(rexp(B * n), B), 1)
+```
+
+<div dir="rtl">
+
+## تباين $S^{2}$ للعينات الطبيعية والأسية
+
+المختبر `lab11-13`، في القسم 11.6 «دراسات المحاكاة» من الكتاب.
+
+</div>
+
+```{r lab11-13}
+set.seed(45); B <- 1e5
+v <- function(X) apply(X, 1, var)
+a <- v(matrix(rnorm(10 * B), B))
+b <- v(matrix(rexp(10 * B), B))
+round(c(var(a), var(b)), 4)
+round(mean(a > 2), 4)
+round(pchisq(18, 9, lower = FALSE), 4)
+```
+
+<div dir="rtl">
+
+## المتغيرات المتضادة ومتغير الضبط لتكامل $e^{x^{2}}$
+
+المختبر `lab11-14`، في القسم 11.7 «\adv تقليل التباين» من الكتاب.
+
+</div>
+
+```{r lab11-14}
+set.seed(51); N <- 1e5; U <- runif(N)
+V <- U^2; h <- exp(V)
+a <- (h + exp((1 - U)^2)) / 2
+round(var(h) / (2 * var(a)), 2)
+b <- cov(h, V) / var(V)
+cv <- h - b * (V - 1/3)
+r <- var(h) / var(cv)
+round(c(b, r, mean(cv)), 4)
+```
+
+<div dir="rtl">
+
+## احتمال ذيل نادر: محاكاة بسيطة ومعاينة بالأهمية
+
+المختبر `lab11-15`، في القسم 11.7 «\adv تقليل التباين» من الكتاب.
+
+</div>
+
+```{r lab11-15}
+set.seed(52); N <- 1e5
+mean(rnorm(N) > 4)
+y <- rnorm(N, mean = 4)
+w <- dnorm(y) / dnorm(y, 4)
+v <- (y > 4) * w
+signif(c(mean(v), sd(v) / sqrt(N)), 4)
+signif(pnorm(4, lower = FALSE), 4)
+```
+

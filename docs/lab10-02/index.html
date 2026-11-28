@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظرية النهاية المركزية بالمحاكاة: متوسطات ثلاثين متغيراً أسياً</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>نظرية النهاية المركزية بالمحاكاة: متوسطات ثلاثين متغيراً أسياً</h1>
+<div class="where">المختبر <bdi dir="ltr">lab10-02</bdi>، الفصل 10 «المتباينات ونظريات النهاية»، القسم 10.5 «نظرية النهاية المركزية»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch10_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab10-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np, scipy.stats as st
+rng = np.random.default_rng(1)
+x = rng.exponential(1, (10**5, 30))
+m = x.mean(1); z = 0.3 * 30**0.5
+print(np.round([m.mean(),
+                m.std(ddof=1)], 3))
+print(round((m &gt; 1.3).mean(), 3))
+print(round(st.norm.sf(z), 4))
+g = st.gamma.sf(1.3, 30, scale=1/30)
+print(round(g, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1.    0.182]
+0.058
+0.0502
+0.0591</pre>
+<h2>R</h2>
+<pre>set.seed(1)
+x &lt;- matrix(rexp(30 * 1e5), ncol = 30)
+m &lt;- rowMeans(x)
+round(c(mean(m), sd(m)), 3)
+round(mean(m &gt; 1.3), 3)
+round(1 - pnorm(0.3 * sqrt(30)), 4)
+round(pgamma(1.3, 30, 30,
+             lower.tail = FALSE), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 1.001 0.183
+[1] 0.06
+[1] 0.0502
+[1] 0.0591</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

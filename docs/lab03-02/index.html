@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمالات المتغيرات المتصلة بالتكامل العددي</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>احتمالات المتغيرات المتصلة بالتكامل العددي</h1>
+<div class="where">المختبر <bdi dir="ltr">lab03-02</bdi>، الفصل 3 «المتغيرات العشوائية»، القسم 3.4 «المتغيرات العشوائية المتصلة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch03_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch03_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab03-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab03-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.integrate import quad
+from scipy import stats
+h = lambda x: x**2 / 18
+print(round(quad(h, -1, 1)[0], 4))
+E = stats.expon(scale=1/2)  # rate 2
+print(round(E.cdf(3) - E.cdf(1), 4))
+def f(x):  # car dealer density
+    if x &lt;= 12: return (x + 1) / 123
+    return 1170 / 123 / x**2
+print(round(quad(f, 8, 14)[0], 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.037
+0.1329
+0.471</pre>
+<h2>R</h2>
+<pre>h &lt;- function(x) x^2 / 18
+round(integrate(h, -1, 1)$value, 4)
+round(pexp(3, 2) - pexp(1, 2), 4)
+f &lt;- function(x) ifelse(x &lt;= 12,
+  (x + 1) / 123, 1170 / 123 / x^2)
+round(integrate(f, 8, 14)$value, 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.037
+[1] 0.1329
+[1] 0.471</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

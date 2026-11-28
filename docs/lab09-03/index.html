@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقريب فيشر مقابل التقريب الطبيعي البسيط</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>تقريب فيشر مقابل التقريب الطبيعي البسيط</h1>
+<div class="where">المختبر <bdi dir="ltr">lab09-03</bdi>، الفصل 9 «توزيعات المعاينة»، القسم 9.5 «توزيع \texorpdfstring {<i dir="ltr">F</i>}{F}»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch09_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab09-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.stats import chi2, norm
+n = np.array([5, 10, 25, 50, 100])
+x = chi2.ppf(0.90, n)
+fi = norm.cdf(np.sqrt(2*x)
+              - np.sqrt(2*n - 1))
+cl = norm.cdf((x - n) / np.sqrt(2*n))
+print(np.c_[n, fi, cl].round(4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[[  5.       0.9029   0.9098]
+ [ 10.       0.9025   0.9097]
+ [ 25.       0.9019   0.9077]
+ [ 50.       0.9015   0.906 ]
+ [100.       0.9011   0.9046]]</pre>
+<h2>R</h2>
+<pre>n &lt;- c(5, 10, 25, 50, 100)
+x &lt;- qchisq(0.90, n)
+fi &lt;- pnorm(sqrt(2*x) - sqrt(2*n - 1))
+cl &lt;- pnorm((x - n) / sqrt(2*n))
+m &lt;- round(cbind(fi, cl), 4)
+rownames(m) &lt;- n; m</pre>
+<div class="lbl">Output</div>
+<pre class="out">        fi     cl
+5   0.9029 0.9098
+10  0.9025 0.9097
+25  0.9019 0.9077
+50  0.9015 0.9060
+100 0.9011 0.9046</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

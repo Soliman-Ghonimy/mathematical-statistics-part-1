@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام «3 من 5»: الصيغة المضبوطة والمحاكاة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>نظام «3 من 5»: الصيغة المضبوطة والمحاكاة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab08-03</bdi>، الفصل 8 «دوال المتغيرات العشوائية»، القسم 8.8 «الإحصاءات المرتَّبة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch08_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch08_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab08-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab08-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.stats import binom
+p = 1 - np.exp(-1)
+print(round(binom.cdf(2, 5, p), 4))
+m = 1000 * sum(1/np.arange(3, 6))
+print(round(m, 1))
+rng = np.random.default_rng(1)
+x = rng.exponential(1000, (10**5, 5))
+t3 = np.sort(x, axis=1)[:, 2]
+print(round(t3.mean()))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.2636
+783.3
+784</pre>
+<h2>R</h2>
+<pre>p &lt;- 1 - exp(-1)
+round(sum(dbinom(0:2, 5, p)), 4)
+round(1000 * sum(1 / (3:5)), 1)
+set.seed(1)
+x &lt;- matrix(rexp(5e5, 1e-3), nc = 5)
+t3 &lt;- apply(x, 1, sort)[3, ]
+round(mean(t3), 0)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.2636
+[1] 783.3
+[1] 784</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

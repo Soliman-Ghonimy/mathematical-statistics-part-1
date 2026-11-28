@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمالات التوزيع الأسي ومُجزّئاته</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>احتمالات التوزيع الأسي ومُجزّئاته</h1>
+<div class="where">المختبر <bdi dir="ltr">lab06-01</bdi>، الفصل 6 «التوزيعات الاحتمالية المتصلة»، القسم 6.3 «التوزيع الأسي»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch06_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab06-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>from scipy.stats import expon
+T = expon(scale=40)  # scale = mean
+print(round(T.cdf(30), 4))
+print(round(T.sf(60), 4))
+print(round(T.ppf(0.90), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.5276
+0.2231
+92.1034</pre>
+<h2>R</h2>
+<pre>r &lt;- 1/40  # rate = 1/mean
+round(pexp(30, r), 4)
+p &lt;- pexp(60, r, lower.tail = FALSE)
+round(p, 4)
+round(qexp(0.90, r), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.5276
+[1] 0.2231
+[1] 92.1034</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

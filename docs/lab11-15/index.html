@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمال ذيل نادر: محاكاة بسيطة ومعاينة بالأهمية</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>احتمال ذيل نادر: محاكاة بسيطة ومعاينة بالأهمية</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-15</bdi>، الفصل 11 «المحاكاة»، القسم 11.7 «\adv تقليل التباين»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-15.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-15.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.stats import norm
+g = np.random.default_rng(52)
+print((g.normal(size=10**5)&gt;4).mean())
+y = g.normal(4, 1, 10**5)
+w = norm.pdf(y) / norm.pdf(y, 4)
+v = (y &gt; 4) * w
+se = v.std(ddof=1) / len(v)**.5
+print(f&quot;{v.mean():.4g} {se:.4g}&quot;)
+print(f&quot;{norm.sf(4):.4g}&quot;)</pre>
+<div class="lbl">Output</div>
+<pre class="out">2e-05
+3.176e-05 2.134e-07
+3.167e-05</pre>
+<h2>R</h2>
+<pre>set.seed(52); N &lt;- 1e5
+mean(rnorm(N) &gt; 4)
+y &lt;- rnorm(N, mean = 4)
+w &lt;- dnorm(y) / dnorm(y, 4)
+v &lt;- (y &gt; 4) * w
+signif(c(mean(v), sd(v) / sqrt(N)), 4)
+signif(pnorm(4, lower = FALSE), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 6e-05
+[1] 3.202e-05 2.144e-07
+[1] 3.167e-05</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

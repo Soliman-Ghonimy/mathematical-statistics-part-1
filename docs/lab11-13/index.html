@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تباين S² للعينات الطبيعية والأسية</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>تباين <i dir="ltr">S²</i> للعينات الطبيعية والأسية</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-13</bdi>، الفصل 11 «المحاكاة»، القسم 11.6 «دراسات المحاكاة»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-13.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-13.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.stats import chi2
+g = np.random.default_rng(45)
+X = g.normal(size=(10**5, 10))
+Y = g.exponential(size=(10**5, 10))
+a = X.var(1, ddof=1)
+b = Y.var(1, ddof=1)
+print(np.round([a.var(), b.var()], 4))
+print(round((a &gt; 2).mean(), 4))
+print(round(chi2.sf(18, 9), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.2234 0.8062]
+0.0353
+0.0352</pre>
+<h2>R</h2>
+<pre>set.seed(45); B &lt;- 1e5
+v &lt;- function(X) apply(X, 1, var)
+a &lt;- v(matrix(rnorm(10 * B), B))
+b &lt;- v(matrix(rexp(10 * B), B))
+round(c(var(a), var(b)), 4)
+round(mean(a &gt; 2), 4)
+round(pchisq(18, 9, lower = FALSE), 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.2235 0.8296
+[1] 0.0356
+[1] 0.0352</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

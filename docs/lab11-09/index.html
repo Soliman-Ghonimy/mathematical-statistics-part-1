@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقدير تكامل بطريقة مونت كارلو، ومقارنته بالتكامل العددي</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>تقدير تكامل بطريقة مونت كارلو، ومقارنته بالتكامل العددي</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-09</bdi>، الفصل 11 «المحاكاة»، القسم 11.5 «التقدير بطريقة مونت كارلو»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-09.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-09.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy.integrate import quad
+rng = np.random.default_rng(31)
+for N in [10**2, 10**4, 10**6]:
+    v = np.exp(rng.random(N)**2)
+    m, se = v.mean(), v.std()/N**.5
+    print(N, round(m,5), round(se,5))
+f = lambda x: np.exp(x**2)
+print(round(quad(f, 0, 1)[0], 6))</pre>
+<div class="lbl">Output</div>
+<pre class="out">100 1.49218 0.04752
+10000 1.46741 0.00475
+1000000 1.463 0.00047
+1.462652</pre>
+<h2>R</h2>
+<pre>set.seed(31)
+for (N in c(1e2, 1e4, 1e6)) {
+  v &lt;- exp(runif(N)^2)
+  se &lt;- sd(v) / sqrt(N)
+  cat(N, round(mean(v), 5),
+      round(se, 5), &quot;\n&quot;) }
+f &lt;- function(x) exp(x^2)
+round(integrate(f, 0, 1)$value, 6)</pre>
+<div class="lbl">Output</div>
+<pre class="out">100 1.37687 0.04152 
+10000 1.4625 0.00476 
+1e+06 1.46216 0.00047 
+[1] 1.462652</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

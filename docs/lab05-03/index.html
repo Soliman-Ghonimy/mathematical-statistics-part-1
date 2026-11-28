@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقريب الطبيعي والقيم الدقيقة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>التقريب الطبيعي والقيم الدقيقة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab05-03</bdi>، الفصل 5 «التوزيعات الاحتمالية المتقطعة»، القسم 5.3 «التقريب الطبيعي لتوزيع ذي الحدين»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch05_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-03.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab05-03.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+from scipy import stats
+n, p = 500, 0.15
+N = stats.norm(n*p, (n*p*(1-p))**0.5)
+B = stats.binom(n, p)
+ap = [N.cdf(80.5) - N.cdf(79.5),
+      N.cdf(80.5), N.cdf(59.5)]
+ex = [B.pmf(80), B.cdf(80), B.cdf(59)]
+print(np.round(ap, 4))
+print(np.round(ex, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">[0.0411 0.7545 0.0261]
+[0.0401 0.7569 0.0235]</pre>
+<h2>R</h2>
+<pre>n &lt;- 500; p &lt;- 0.15
+m &lt;- n*p; s &lt;- sqrt(n*p*(1-p))
+F &lt;- function(x) pnorm(x, m, s)
+ap &lt;- c(F(80.5) - F(79.5),
+        F(80.5), F(59.5))
+ex &lt;- c(dbinom(80, n, p),
+        pbinom(c(80, 59), n, p))
+round(ap, 4)   # approximation
+round(ex, 4)   # exact</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.0411 0.7545 0.0261
+[1] 0.0401 0.7569 0.0235</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

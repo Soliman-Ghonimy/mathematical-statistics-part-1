@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثلاثة أحجار نرد: التقدير وخطؤه المعياري</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>ثلاثة أحجار نرد: التقدير وخطؤه المعياري</h1>
+<div class="where">المختبر <bdi dir="ltr">lab11-01</bdi>، الفصل 11 «المحاكاة»، القسم 11.1 «فكرة مونت كارلو»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch11_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-01.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab11-01.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(2026)
+d = rng.integers(1, 7, (10**4, 3))
+p = (d.sum(1) &gt;= 15).mean()
+se = np.sqrt(p * (1 - p) / 10**4)
+print(round(p, 4), round(se, 4))
+print(round(20 / 216, 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.0936 0.0029
+0.0926</pre>
+<h2>R</h2>
+<pre>set.seed(2026)
+s &lt;- replicate(1e4,
+  sum(sample(1:6, 3, replace = TRUE)))
+p &lt;- mean(s &gt;= 15)
+se &lt;- sqrt(p * (1 - p) / 1e4)
+round(c(p, se), 4)
+round(20 / 216, 4)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.0904 0.0029
+[1] 0.0926</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التوقع الكلي بالمحاكاة: عامل المنجم</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>التوقع الكلي بالمحاكاة: عامل المنجم</h1>
+<div class="where">المختبر <bdi dir="ltr">lab07-02</bdi>، الفصل 7 «التوزيعات المشتركة والشرطية»، القسم 7.7 «التوقع الشرطي»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch07_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab07-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+def miner(t=0):
+    while True:
+        d = rng.integers(1, 4)
+        if d == 1: return t + 3
+        t += (0, 5, 7)[d - 1]
+x = [miner() for _ in range(10**5)]
+print(round(np.mean(x), 1))</pre>
+<div class="lbl">Output</div>
+<pre class="out">15.0</pre>
+<h2>R</h2>
+<pre>miner &lt;- function(t = 0) {
+  repeat {
+    d &lt;- sample(3, 1)
+    if (d == 1) return(t + 3)
+    t &lt;- t + c(0, 5, 7)[d]
+  }
+}
+set.seed(1)
+x &lt;- replicate(1e5, miner())
+round(mean(x), 1)</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 14.9</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>

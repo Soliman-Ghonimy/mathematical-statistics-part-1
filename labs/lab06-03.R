@@ -1,0 +1,5 @@
+round(pnorm(1.5) - pnorm(-2), 4)
+round(pnorm(28, 32, sd = 3), 4)
+round(32 + qnorm(0.05) * 3, 2)
+round(2 * pnorm(-2.5), 4)
+round(2 * pnorm(1:4) - 1, 5)

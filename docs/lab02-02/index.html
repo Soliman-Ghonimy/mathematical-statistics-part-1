@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظرية بايز بالحساب وبالمحاكاة</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<div class="book">الإحصاء الرياضي، الجزء الأول: أساسيات الاحتمال والتوزيعات</div>
+<h1>نظرية بايز بالحساب وبالمحاكاة</h1>
+<div class="where">المختبر <bdi dir="ltr">lab02-02</bdi>، الفصل 2 «العدّ والاحتمال الشرطي والاستقلال»، القسم 2.3 «الاحتمال الكلي ونظرية بايز»</div>
+<div class="btns"><a class="main" href="https://colab.research.google.com/github/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch02_labs.ipynb">افتح دفتر Python في Colab</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/notebooks/ch02_labs.Rmd">دفتر R (Rmd)</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab02-02.py">ملف Python</a><a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1/blob/main/labs/lab02-02.R">ملف R</a></div>
+<h2>Python</h2>
+<pre>import numpy as np
+pr, se, sp = 0.01, 0.95, 0.90
+pos = pr * se + (1 - pr) * (1 - sp)
+print(round(pr * se / pos, 4))
+rng = np.random.default_rng(2026)
+A = rng.random(10**6) &lt; pr  # defect?
+p = np.where(A, se, 1 - sp)
+s = rng.random(10**6) &lt; p   # signal +
+print(round(A[s].mean(), 4))</pre>
+<div class="lbl">Output</div>
+<pre class="out">0.0876
+0.0878</pre>
+<h2>R</h2>
+<pre>pr &lt;- 0.01; se &lt;- 0.95; sp &lt;- 0.90
+pos &lt;- pr * se + (1 - pr) * (1 - sp)
+round(pr * se / pos, 4)   # P(A | +)
+set.seed(2026)  # repeatable draws
+A &lt;- runif(1e6) &lt; pr      # defect?
+p &lt;- ifelse(A, se, 1 - sp)
+s &lt;- runif(1e6) &lt; p       # signal +
+round(mean(A[s]), 4)      # among +</pre>
+<div class="lbl">Output</div>
+<pre class="out">[1] 0.0876
+[1] 0.0883</pre>
+
+<footer>الكود مرخّص بترخيص MIT؛ أما نص الكتاب فمحفوظ الحقوق. <a href="https://github.com/Soliman-Ghonimy/mathematical-statistics-part-1">المستودع على GitHub</a> · <a href="../">كل المختبرات</a></footer>
+</main></body></html>
